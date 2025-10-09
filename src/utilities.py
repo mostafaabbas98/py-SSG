@@ -43,8 +43,8 @@ def generate_page(from_path, template_path, dest_path, basepath):
 
   template_html = template_markdown.replace('{{ Title }}', title)
   template_html = template_html.replace('{{ Content }}', content)
-  template_html = template_html.replace('href="/', f'href="{basepath}/')
-  template_html = template_html.replace('src="/', f'src="{basepath}/')
+  template_html = template_html.replace('href="/', f'href="{basepath}')
+  template_html = template_html.replace('src="/', f'src="{basepath}')
 
   dir_path = os.path.dirname(dest_path)
   if dir_path:
