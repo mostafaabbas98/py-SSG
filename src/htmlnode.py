@@ -25,11 +25,16 @@ class LeafNode(HTMLNode):
     super().__init__(tag, value, None, props)
   
   def to_html(self):
+    if self.tag is None:
+      return self.value if self.value else ""
+    
+    # Handle self-closing tags (img)
+    if self.tag == "img":
+      return f"<{self.tag}{self.props_to_html()} />"
+    
     if not self.value:
       raise ValueError("invalid HTML: no value")
-    if self.tag is None:
-      return self.value
-
+    
     return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
   
 class ParentNode(HTMLNode):

@@ -1,9 +1,7 @@
-import re
 from enum import Enum
 
 from htmlnode import ParentNode
-from utility import text_to_textnodes
-from textnode import TextNode, TextType, text_node_to_html_node
+from textnode import TextNode, TextType, text_node_to_html_node, text_to_textnodes
 
 class BlockType(Enum):
   p = 'paragraph'
@@ -105,8 +103,7 @@ def markdown_to_html_node(markdown):
       children = text_to_children(content)
       nodes.append(ParentNode("blockquote", children))
     # raise ValueError(f"Invalid markdown type {block_type.value}")
-  return ParentNode('div', nodes)
-
+  return ParentNode('div', nodes, None)
 
 def text_to_children(text):
   text_nodes = text_to_textnodes(text)

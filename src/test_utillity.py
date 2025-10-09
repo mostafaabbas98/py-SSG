@@ -1,7 +1,7 @@
 import unittest
 
-from utility import extract_markdown_images, extract_markdown_links, split_nodes_delimiter, split_nodes_link, split_nodes_image, text_to_textnodes
-from textnode import TextNode, TextType
+from textnode import TextNode, TextType, text_to_textnodes, split_nodes_delimiter, split_nodes_image, split_nodes_link, extract_markdown_images, extract_markdown_links
+from utilities import extract_title
 
 class TestExactingIMGAndLINK(unittest.TestCase):
     def test_extract_markdown_images(self):
@@ -157,6 +157,8 @@ class TestSplitTextToNodes(unittest.TestCase):
             nodes,
         )
 
+    def test_extract_title(self):
+        self.assertEqual(extract_title('# Hello'), 'Hello')
 
 if __name__ == "__main__":
     unittest.main()
